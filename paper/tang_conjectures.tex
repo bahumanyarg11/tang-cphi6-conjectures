@@ -1,0 +1,254 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cp}{c\phi_6}
+\newcommand{\U}{U}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Three conjectures of Tang on $6$-colored generalized Frobenius partitions]{Proof of three conjectures of Tang on\\ $6$-colored generalized Frobenius partitions}
+\author{R G Bahumanya}
+\date{Draft, October 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\cp(n)$ denote the number of $6$-colored generalized Frobenius partitions of $n$. In 2025 Tang conjectured four infinite families of congruences modulo powers of $3$ for $\cp(n)$. The first of them was recently proved by Chen and Yin using the localization method. We prove the remaining three: for all $\alpha\ge1$ and $n\ge0$,
+\begin{align*}
+\cp\!\Big(3^{2\alpha+1}n+\tfrac{7\cdot 3^{2\alpha}+1}{4}\Big)&\equiv 0 \pmod{3^{\alpha+4}},\\
+\cp\!\Big(3^{2\alpha+2}n+\tfrac{3^{2\alpha+3}+1}{4}\Big)&\equiv 3\,\cp\!\Big(3^{2\alpha}n+\tfrac{3^{2\alpha+1}+1}{4}\Big) \pmod{3^{\alpha+4}},\\
+\cp\!\Big(3^{2\alpha+3}n+\tfrac{7\cdot 3^{2\alpha+2}+1}{4}\Big)&\equiv 3\,\cp\!\Big(3^{2\alpha+1}n+\tfrac{7\cdot 3^{2\alpha}+1}{4}\Big) \pmod{3^{\alpha+6}}.
+\end{align*}
+Two ingredients are new. The first is a twisted $U_3$-operator that isolates the middle residue class omitted by the Chen--Yin $U$-sequence. The second is a finite-state reduction: we show that, in suitable $3$-adic lattice coordinates, the Chen--Yin induction is governed modulo $3^5$ by a finite window of coefficients and, for $\alpha\ge 27$, by a fixed linear map. All three families then follow from a finite, exactly verifiable computation, namely an eventually periodic orbit (preperiod $26$, period $81$). The same computation shows that all three moduli are best possible for every $\alpha$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Andrews~\cite{An84} introduced $k$-colored generalized Frobenius partitions; $\cp(n)$ counts those with $6$ colors. Baruah and Sarmah~\cite{BS13} gave the generating function
+\begin{equation}\label{eq:gf}
+\sum_{n\ge0}\cp(n)q^n=\frac{\varphi(q)^3\varphi(q^2)\varphi(q^6)+24q\,\psi(q)^3\psi(q^2)\psi(q^3)+4q^2\varphi(q)^3\psi(q^4)\psi(q^{12})}{(q;q)_\infty^6},
+\end{equation}
+where $\varphi(q)=\sum_{n\in\Z}q^{n^2}$ and $\psi(q)=\sum_{n\ge0}q^{n(n+1)/2}$. Congruences modulo powers of $3$ were obtained by Xia~\cite{Xi15}, Hirschhorn~\cite{Hi16} and Gu--Wang--Xia~\cite{GWX16}. Tang~\cite{Ta25} conjectured that for all $\alpha\ge1$,
+\begin{align}
+\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)&\equiv 0\pmod{3^{\alpha+2}},\tag{T1}\label{T1}\\
+\cp\big(3^{2\alpha+1}n+\mu_{\alpha}\big)&\equiv 0\pmod{3^{\alpha+4}},\tag{T2}\label{T2}\\
+\cp\big(3^{2\alpha+2}n+\lambda_{2\alpha+2}\big)&\equiv 3\,\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)\pmod{3^{\alpha+4}},\tag{T3}\label{T3}\\
+\cp\big(3^{2\alpha+3}n+\mu_{\alpha+1}\big)&\equiv 3\,\cp\big(3^{2\alpha+1}n+\mu_{\alpha}\big)\pmod{3^{\alpha+6}},\tag{T4}\label{T4}
+\end{align}
+where $\lambda_{2\alpha}=(3^{2\alpha+1}+1)/4$ and $\mu_\alpha=(7\cdot3^{2\alpha}+1)/4$. In Tang's numbering these are (1.23)--(1.26). Chen and Yin~\cite{CY26} proved \eqref{T1}, as part of a theorem for all progressions $3^\alpha n+\lambda_\alpha$, by the localization method of Banerjee and Smoot~\cite{BSm}. Before this paper, \eqref{T2} was known for $\alpha\le4$ (for $\alpha=2,4$ it strengthens congruences of Gu, Wang and Xia), \eqref{T3} for $\alpha\le 4$ and \eqref{T4} for $\alpha\le2$.
+
+\begin{theorem}\label{thm:main}
+The congruences \eqref{T2}, \eqref{T3} and \eqref{T4} hold for all integers $\alpha\ge1$ and $n\ge0$. Their moduli are best possible for every $\alpha$ (Corollary~\ref{cor:sharp}).
+\end{theorem}
+
+Note that $\mu_\alpha=\lambda_{2\alpha}+3^{2\alpha}$. The progression in \eqref{T2} is therefore the \emph{middle} residue class modulo $3^{2\alpha+1}$ inside the Chen--Yin progression $3^{2\alpha}n+\lambda_{2\alpha}$. The three subclasses $t=0,1,2$ of that progression have minimal $3$-adic valuations exactly $\alpha+2,\ \alpha+4,\ \alpha+2$; the middle value is proved for all $\alpha$ in Corollary~\ref{cor:sharp}, and the outer values were observed numerically for $\alpha\le6$. So \eqref{T2} cannot follow from \eqref{T1} by valuation counting alone.
+
+\subsection*{Method}
+\begin{itemize}
+\item \textbf{The middle class.} In Section~\ref{sec:twist} we introduce an eta quotient $A'$ on $\Gamma_0(36)$ such that $\U_3(A'\cdot)$ applied to the Chen--Yin function $L_{2\alpha}$ produces the generating function of the middle class. This requires $9$ new fundamental relations.
+\item \textbf{No direct divisibility.} These relations have \emph{no} extra divisibility by $3$, so \eqref{T2} is not a valuation statement. It rests on a hidden linear congruence among the leading coefficients of $L_{2\alpha}$: in our coordinates, $d_1\equiv 7d_0$ and $d_2\equiv 6d_0\pmod{3^{\alpha+4}}$.
+\item \textbf{Finite reduction.} Instead of guessing a closed-form invariant, in Section~\ref{sec:window} we reduce the entire Chen--Yin induction modulo $3^5$, in lattice coordinates adapted to their valuation bounds, to a finite state machine with a fixed transition map for $\alpha\ge27$.
+\item \textbf{Certificate.} Theorem~\ref{thm:main} then follows from an exact computation of one eventually periodic orbit (Section~\ref{sec:cert}).
+\end{itemize}
+
+\section{The Chen--Yin framework}\label{sec:CY}
+We use the notation of~\cite{CY26}: $\eta_n=\eta(n\tau)$, $q=e^{2\pi i\tau}$, and $\U_m\big(\sum a_nq^n\big)=\sum a_{mn}q^n$. Let
+\[
+t=\frac{\eta_{12}^4\eta_2^2}{\eta_6^2\eta_4^4},\quad y=\frac{\eta_4^3\eta_3}{\eta_{12}\eta_1^3}=\frac{1}{1-3t},\quad
+p_0=\frac{\eta_{12}^4\eta_3^{12}\eta_2^8}{\eta_6^8\eta_4^{12}\eta_1^4},\quad p_1=\frac{\eta_{12}^2\eta_3^6\eta_2^4}{\eta_6^4\eta_4^6\eta_1^2},
+\]
+\[
+A=\frac{\eta_9^9\eta_4^2\eta_2^5}{\eta_{36}^2\eta_{18}^5\eta_1^9},\qquad B=\frac{\eta_9\eta_2^2}{\eta_{18}^2\eta_1},\qquad \U_A(f)=\U_3(Af),\quad \U_B(f)=\U_3(Bf).
+\]
+The $U$-sequence is $L_0=t^{-1}+27+3t+9t^2$, $L_{2\alpha-1}=\U_A(L_{2\alpha-2})$, $L_{2\alpha}=\U_B(L_{2\alpha-1})$. By~\cite[Lemma 2.4]{CY26},
+\begin{equation}\label{eq:Leven}
+L_{2\alpha}=\Pi_e(q)\sum_{n\ge0}\cp(3^{2\alpha}n+\lambda_{2\alpha})q^n,\qquad \Pi_e(q)=\prod_{n\ge1}\frac{(1-q^n)^9(1-q^{3n})}{(1-q^{2n})^5(1-q^{4n})^2(1-q^{6n})^2}.
+\end{equation}
+Chen and Yin show~\cite[Lemma 4.8]{CY26} that
+\begin{equation}\label{eq:Lexp}
+L_{2\alpha-1}=p_0\,y^{3^{2\alpha}-1}\sum_{n\ge-1}d^{(2\alpha-1)}_nt^n,\qquad L_{2\alpha}=p_1\,y^{3^{2\alpha+1}-3}\sum_{n\ge0}d^{(2\alpha)}_nt^n,
+\end{equation}
+with $d^{(j)}_n\in\Z$ and
+\begin{equation}\label{eq:CYbounds}
+\pi\big(d^{(2\alpha-1)}_n\big)\ge\Big\lfloor\tfrac{2n+5}{3}\Big\rfloor+\alpha,\quad \pi\big(d^{(2\alpha)}_n\big)\ge\Big\lfloor\tfrac{2n+5}{3}\Big\rfloor+\alpha\ (n\ge1),\quad \pi\big(d^{(j)}_0\big)\ge \Big\lceil \tfrac{j}{2}\Big\rceil+2,
+\end{equation}
+where $\pi$ denotes the $3$-adic valuation. The transitions are given by the discrete arrays of~\cite[Lemma 4.6]{CY26}:
+\begin{equation}\label{eq:UAUB}
+\U_A(p_1y^mt^k)=y^{3m+8}p_0\sum_n a(k,m,n)t^n,\qquad \U_B(p_0y^mt^k)=y^{3m}p_1\sum_n b(k,m,n)t^n,
+\end{equation}
+with $\pi(a(k,m,n))\ge\lfloor(2n-k+3)/3\rfloor$ and $\pi(b(k,m,n))\ge\lfloor(2n-k+2)/3\rfloor$ for $k\ge-1$. These bounds are stated in~\cite[Lemma 4.6]{CY26} for all $k$, but they fail for some $k\le-3$ (for example $a(-4,m,-2)$ and $b(-3,m,-1)$). Only $k\ge-1$ is used, both in~\cite{CY26} and here.
+
+\begin{remark}
+We recomputed all fundamental relations of~\cite{CY26} independently from $q$-expansions. The displayed example for $\U_A(p_1t^2)$ on p.~7 of~\cite{CY26} has a misprint: the correct terms are $-106\cdot3^3t^4+259\cdot3^4t^5$, with no $t^3$ term and no $259\cdot3^4t^4$ term. Nothing in~\cite{CY26} depends on this.
+\end{remark}
+
+\section{A twisted operator for the middle residue class}\label{sec:twist}
+\begin{definition}
+Let $A'=A\cdot\dfrac{\eta_3^3}{\eta_6\eta_9\eta_{18}}=\dfrac{\eta_9^8\eta_4^2\eta_2^5\eta_3^3}{\eta_{36}^2\eta_{18}^6\eta_1^9\eta_6}$ and $\U_{A'}(f)=\U_3(A'f)$.
+\end{definition}
+$A'$ satisfies Newman's conditions~\cite{Ne59} for a modular function on $\Gamma_0(36)$, so $\U_{A'}$ maps modular functions on $\Gamma_0(36)$ to modular functions on $\Gamma_0(12)$.
+
+\begin{lemma}\label{lem:gf}
+For every $\alpha\ge1$,
+\[
+\U_{A'}(L_{2\alpha})=q^{-1}S(q)\sum_{n\ge0}\cp\big(3^{2\alpha+1}n+\mu_\alpha\big)q^n,\qquad S(q)=\prod_{n\ge1}\frac{(1-q^n)^4(1-q^{3n})^8}{(1-q^{2n})^3(1-q^{6n})^6(1-q^{12n})^2}.
+\]
+\end{lemma}
+\begin{proof}
+Since $\eta_3^3/(\eta_6\eta_9\eta_{18})=q^{-1}\,G(q^3)$ for a product $G$, and $A\,\Pi_e(q)=q^{-3}\Pi_o(q^3)$ with $\Pi_o$ as in~\cite[Lemma 2.4]{CY26}, we get $A'\Pi_e(q)=q^{-4}S(q^3)$. Hence
+\[
+\U_{A'}(L_{2\alpha})=S(q)\,\U_3\Big(q^{-4}\sum_n\cp(3^{2\alpha}n+\lambda_{2\alpha})q^n\Big)=q^{-1}S(q)\sum_i\cp\big(3^{2\alpha}(3i+1)+\lambda_{2\alpha}\big)q^i,
+\]
+and $3^{2\alpha}(3i+1)+\lambda_{2\alpha}=3^{2\alpha+1}i+\mu_\alpha$. (Checked to $300$ coefficients for $\alpha=1$.)
+\end{proof}
+
+\begin{lemma}[Fundamental relations for $\U_{A'}$]\label{lem:fund}
+There is a discrete array $a'(k,m,n)\in\Z$ such that for all $m\ge0$ and $k\ge-1$
+\[
+\U_{A'}(p_1y^mt^k)=p_1\,y^{3m+7}\sum_n a'(k,m,n)\,t^n,\qquad \pi\big(a'(k,m,n)\big)\ge\Big\lfloor\tfrac{2n-k+1}{3}\Big\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+The nine cases $m\in\{0,1,2\}$, $k\in\{-1,0,1\}$ are the identities listed in Appendix~\ref{app:rel}; they are identities between modular functions on $\Gamma_0(12)$ and are proved by the valence formula (see Appendix~\ref{app:rel}). They satisfy the stated bound. The extension to all $k\ge-1$ and $m\ge0$ is the argument of~\cite[Lemmas 3.5, 4.2, 4.4]{CY26}, which applies to any operator of the form $\U_3(X\cdot)$. The $m$-step needs one point that is implicit in~\cite[Lemma 4.4]{CY26}. Multiplication by the polynomials $g_0,g_1,g_2$ of~\cite[(3.6)--(3.8)]{CY26} preserves bounds of the form $\lfloor(2n-k+\gamma)/3\rfloor$, because the coefficient of $t^j$ in each $g_i$ has valuation at least $\lceil 2j/3\rceil$. The valuations are $(0,2,3,3,5,6,6)$, $(1,2,4,3,5,6,6)$ and $(1,2,3,3)$ for $j=0,1,\dots$.
+\end{proof}
+
+\section{Reformulation}\label{sec:reform}
+Write $d_k=d^{(2\alpha)}_k$ and $m_\alpha=3^{2\alpha+1}-3$. By \eqref{eq:Lexp} and Lemma~\ref{lem:fund},
+\begin{equation}\label{eq:F}
+\U_{A'}(L_{2\alpha})=p_1y^{3m_\alpha+7}\sum_n f^{(\alpha)}_n t^n,\qquad f^{(\alpha)}_n=\sum_{k\ge0}d_k\,a'(k,m_\alpha,n).
+\end{equation}
+Since $p_1$, $y$ and $q^{-1}S(q)$ are units (up to a power of $q$) in $\Z((q))$ and $t=q+O(q^2)$, Lemma~\ref{lem:gf} gives:
+
+\begin{lemma}\label{lem:equiv}
+\begin{enumerate}
+\item \eqref{T2} for $\alpha$ $\iff$ $f^{(\alpha)}_n\equiv0\pmod{3^{\alpha+4}}$ for all $n$.
+\item \eqref{T3} for $\alpha$ $\iff$ $d^{(2\alpha+2)}_n\equiv3\,d^{(2\alpha)}_n\pmod{3^{\alpha+4}}$ for all $n$.
+\item \eqref{T4} for $\alpha$ $\iff$ $f^{(\alpha+1)}_n\equiv3\,f^{(\alpha)}_n\pmod{3^{\alpha+6}}$ for all $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (2) and (3) the prefactors differ by $y^{8\cdot3^{2\alpha+1}}$, resp.\ $y^{24\cdot3^{2\alpha+1}}$, both of which are $\equiv1\pmod{3^{2\alpha+2}}$ because $y=(1-3t)^{-1}$. The resulting error terms are divisible by $3^{3\alpha+5}$.
+\end{proof}
+
+By \eqref{eq:CYbounds} and Lemma~\ref{lem:fund}, $\pi(d_k)+\pi(a'(k,m,n))\ge\alpha+4$ for $n\ge4$ and $\ge\alpha+6$ for $n\ge7$. Similarly $\pi(d^{(j)}_n)\ge \alpha+4$ for $n\ge2$ in (2). So the conditions in Lemma~\ref{lem:equiv} are \emph{finitely many} congruences for each $\alpha$: $n\le3$ in (1), $n\le1$ in (2), $n\le6$ in (3). In the computation we check up to $n=15$.
+
+\section{Finite-state reduction}\label{sec:window}
+\subsection*{Lattice coordinates}
+Put $g_e(0)=2$, $g_e(n)=\lfloor(2n+5)/3\rfloor$ ($n\ge1$), $g_o(0)=3$, $g_o(n)=\lfloor(2n+5)/3\rfloor+1$ ($n\ne0$). By \eqref{eq:CYbounds} the integers
+\[
+e^{(\alpha)}_n=\frac{d^{(2\alpha)}_n}{3^{\alpha+g_e(n)}},\qquad o^{(\alpha)}_n=\frac{d^{(2\alpha+1)}_n}{3^{\alpha+g_o(n)}}
+\]
+are well defined, and \eqref{eq:UAUB} becomes
+\begin{equation}\label{eq:maps}
+o^{(\alpha)}_j=\sum_n c^A_{jn}\,e^{(\alpha)}_n,\quad e^{(\alpha+1)}_j=\sum_n c^B_{jn}\,o^{(\alpha)}_n,\qquad
+c^A_{jn}=\frac{a(n,m_\alpha,j)}{3^{g_o(j)-g_e(n)}},\quad c^B_{jn}=\frac{b(n,m'_\alpha,j)}{3^{g_e(j)+1-g_o(n)}},
+\end{equation}
+with $m'_\alpha=3^{2\alpha+2}-1$. These are integers, which is the content of~\cite[proof of Lemma 4.8]{CY26}.
+
+\begin{lemma}[Slack]\label{lem:slack}
+For all $j$ and $n$, $\pi(c^A_{jn})\ge (n-5)/3$ and $\pi(c^B_{jn})\ge (n-3)/3$.
+\end{lemma}
+\begin{proof}
+We use $\lfloor x\rfloor\ge x-\tfrac23$ for $x\in\tfrac13\Z$, together with $g_e(n)\ge(2n+3)/3$, $g_e(j)\le(2j+6)/3$, $g_o(n)\ge(2n+6)/3$ and $g_o(j)\le(2j+9)/3$.
+
+For $c^A$: if $2j-n+3\ge0$, then $\pi(a(n,m,j))\ge(2j-n+1)/3$, so $\pi(c^A_{jn})\ge\frac{2n+3}{3}+\frac{2j-n+1}{3}-\frac{2j+9}{3}=\frac{n-5}{3}$. Otherwise $j<(n-3)/2$, and $\pi(c^A_{jn})\ge\frac{2n+3-2j-9}{3}>\frac{n-3}{3}$.
+
+For $c^B$: if $2j-n+2\ge0$, then $\pi(c^B_{jn})\ge\frac{2n+6}{3}+\frac{2j-n}{3}-\frac{2j+6}{3}-1=\frac{n-3}{3}$. Otherwise $j<(n-2)/2$, and $\pi(c^B_{jn})>\frac{n-1}{3}$.
+\end{proof}
+
+Fix $Q=5$ and $W=23$. Then columns $n>W$ of both maps vanish modulo $3^Q$. Hence the \emph{window} $(e^{(\alpha)}_n \bmod 3^Q)_{0\le n\le W}$ determines $(e^{(\alpha+1)}_n\bmod 3^Q)_{0\le n\le W}$, and it also determines $f^{(\alpha)}_n/3^\alpha \bmod 3^5$ for $n\le 15$.
+
+\begin{lemma}[Periodicity in $m$]\label{lem:period}
+Modulo $3^R$, the arrays $a(k,m,n)$, $b(k,m,n)$ and $a'(k,m,n)$ depend only on $m \bmod 3^R$.
+\end{lemma}
+\begin{proof}
+The $m$-recurrence~\cite[(3.5)]{CY26} is $P_{m+3}=g_0P_m+g_1P_{m+1}+g_2P_{m+2}$, with
+\[
+g_0=1-2\cdot3^2t+\dots,\quad g_1=-3+3^2t+\dots,\quad g_2=3+4\cdot3^2t+\dots,
+\]
+so $g_0\equiv1$ and $g_1\equiv g_2\equiv0\pmod 3$. Its companion matrix $C$ therefore satisfies $C^3=I+3X$, and so $C^{3^R}\equiv I\pmod{3^R}$.
+\end{proof}
+
+With $R=51$ (enough to cover all shifts $3^{g_o(j)-g_e(n)}$ in the window), we have $m_\alpha\equiv-3$ and $m'_\alpha\equiv-1\pmod{3^R}$ for $\alpha\ge25$; we use $\alpha\ge27$. So for $\alpha\ge27$ the window evolves under a \emph{fixed} map $T_\infty$ on the finite set $(\Z/3^5)^{24}$, and the sequence of windows is eventually periodic.
+
+\section{The certificate}\label{sec:cert}
+We computed the window for $\alpha=1$ exactly from $L_1$~\cite[(3.2)]{CY26} and $L_2=\U_B(L_1)$, and iterated \eqref{eq:maps}. At every step we used the exact arrays modulo $3^{51}$, obtained by matrix powering from the base relations. The integrality of all $c^A_{jn}$ and $c^B_{jn}$ inside the window was checked at every step.
+
+\begin{proposition}\label{prop:cert}
+The window at $\alpha=108$ equals the window at $\alpha=27$, so the orbit has preperiod $26$ and period $81$. For every $\alpha$ in the orbit, including the pair $(107,108)$:
+\begin{enumerate}
+\item $f^{(\alpha)}_n\equiv0\pmod{3^{\alpha+4}}$ for $-1\le n\le15$;
+\item $d^{(2\alpha+2)}_n\equiv3d^{(2\alpha)}_n\pmod{3^{\alpha+4}}$ for $n=0,1$;
+\item $f^{(\alpha+1)}_n\equiv3f^{(\alpha)}_n\pmod{3^{\alpha+6}}$ for $-1\le n\le15$.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}\label{cor:sharp}
+The moduli in \eqref{T2}, \eqref{T3} and \eqref{T4} are best possible for every $\alpha\ge1$. Moreover $d^{(2\alpha)}_1\equiv7d^{(2\alpha)}_0$ and $d^{(2\alpha)}_2\equiv6d^{(2\alpha)}_0\pmod{3^{\alpha+4}}$ for all $\alpha\ge1$.
+\end{corollary}
+\begin{proof}
+Along the orbit, some coefficient $f^{(\alpha)}_n$ (resp.\ $d^{(2\alpha+2)}_n-3d^{(2\alpha)}_n$, resp.\ $f^{(\alpha+1)}_n-3f^{(\alpha)}_n$) has $3$-adic valuation exactly $\alpha+4$ (resp.\ $\alpha+4$, $\alpha+6$). The change of variables between $t$-coefficients and $q$-coefficients is unitriangular over $\Z$, and the prefactors are units, so the same exact valuation occurs in the corresponding $q$-series. The invariant is checked along the orbit in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:cert}, Lemma~\ref{lem:equiv} and the remarks after it. Every $\alpha\ge1$ either lies in $\{1,\dots,107\}$ or is congruent modulo $81$ to an $\alpha'\in\{27,\dots,107\}$ with the same window. The window determines all quantities in (1)--(3).
+\end{proof}
+
+\begin{remark}[Controls]
+\begin{itemize}
+\item \textbf{Sharpened statements fail.} The same program, run with the option \texttt{--sharpen}, raises every modulus by one power of $3$ and reports failure for all three families, already at $\alpha=1$.
+\item \textbf{The windows match the data.} For $\alpha\le5$ the computed windows agree with values extracted directly from \eqref{eq:gf}, using $\cp(n)\bmod 3^{14}$ for $n<4\cdot10^6$, to the precision those data allow.
+\item \textbf{The congruences hold numerically.} \eqref{T2}--\eqref{T4} were checked directly on these data for $\alpha\le6$, $4$ and $3$ respectively.
+\end{itemize}
+\end{remark}
+
+\begin{remark}
+The finite-state reduction does not depend on the specific function $\cp$. It applies whenever a localization-method proof provides valuation bounds with positive slack. It turns the search for a hand-made invariant into a finite exact computation, which is a natural tool for the many open "internal congruence" conjectures of this type.
+\end{remark}
+
+\appendix
+\section{The nine new fundamental relations}\label{app:rel}
+{\footnotesize\allowdisplaybreaks
+\input{appendix_relations.tex}
+}
+Each identity is an identity between modular functions on $\Gamma_0(12)$ whose only poles are at cusps. Write $G=\U_3(X\,u\,y^mt^k)-v\,y^{3m+a}P(t)$. The cusp orders of the eta quotients come from Ligozat's formula~\cite{Li75}, and those of $\U_3(\cdot)$ from the standard lower bound (cf.~\cite{Ra15,PR12}) in terms of orders at the cusps of $\Gamma_0(36)$ lying above. Together they give a lower bound $L_s$ for $\mathrm{ord}_s(G)$ at each cusp $s\ne\infty$ of $X_0(12)$. By the valence formula, $G\equiv0$ as soon as $\mathrm{ord}_\infty(G)>B:=-\sum_{s\ne\infty}L_s$.
+
+For all $27$ base identities (nine each for $\U_A$, $\U_B$, $\U_{A'}$) we have $B\le12$. We verified $G=O(q^{B+300})$ in each case.
+
+The same procedure proves Chen--Yin's identity for $L_0$ (on $\Gamma_0(24)$), the known identities $y(1-3t)=1$, $\U_3(t)=3t^3-2t$, $\U_3(t^{-1})=t$ and~\cite[(3.2)]{CY26}. It rejects all $135$ perturbed (false) versions of the $27$ identities. Details are in \texttt{verify\_identities.py} and \texttt{IDENTITY\_PROOFS.md}.
+
+\section{Data and code}
+All computations use exact integer arithmetic (Python, FLINT) and run in a few minutes on a laptop. The code is available at \url{https://github.com/bahumanyarg11/tang-cphi6-conjectures}. The certificate program is \texttt{orbit\_proof.py}; supporting scripts are \texttt{machine.py}, \texttt{etalib.py}, \texttt{cphi6.py}, \texttt{check.py} and \texttt{crosscheck.py}.
+
+\section*{Acknowledgements}
+The computations, the certificate program and parts of the argument were developed with the assistance of AI-based tools. The author checked the results and takes full responsibility for the content. Every computational claim can be reproduced from the public code.
+
+\begin{thebibliography}{9}
+\bibitem{An84} G.~E.~Andrews, Generalized Frobenius partitions, Mem.\ Amer.\ Math.\ Soc.\ 49 (1984), no.~301.
+\bibitem{BS13} N.~D.~Baruah, B.~K.~Sarmah, Generalized Frobenius partitions with 6 colors, Ramanujan J.\ 38 (2015), 361--382.
+\bibitem{BSm} K.~Banerjee, N.~A.~Smoot, The localization method applied to $k$-elongated plane partitions and divisibility by 5, preprint.
+\bibitem{CY26} D.~Chen, S.~Yin, Congruences modulo powers of 3 for 6-colored generalized Frobenius partitions, J.\ Number Theory (2026); arXiv:2504.04983.
+\bibitem{GWX16} C.~Gu, L.~Wang, E.~X.~W.~Xia, Congruences modulo powers of 3 for generalized Frobenius partitions with six colors, Acta Arith.\ 175 (2016), 291--300.
+\bibitem{Ta25} D.~Tang, Congruence properties modulo powers of 3 for 6-colored generalized Frobenius partitions, Contrib.\ Discrete Math.\ 20 (2025), 60--73.
+\bibitem{Ga} F.~G.~Garvan, ETA: a Maple package for eta-quotients, \texttt{https://qseries.org/fgarvan/qmaple/ETA/}.
+\bibitem{Hi16} M.~D.~Hirschhorn, Some congruences for 6-colored generalized Frobenius partitions, Ramanujan J.\ (2016). [details to verify]
+\bibitem{Li75} G.~Ligozat, Courbes modulaires de genre 1, Bull.\ Soc.\ Math.\ France M\'em.\ 43 (1975).
+\bibitem{Ne59} M.~Newman, Construction and application of a class of modular functions II, Proc.\ London Math.\ Soc.\ (3) 9 (1959), 373--387.
+\bibitem{PR12} P.~Paule, C.-S.~Radu, The Andrews--Sellers family of partition congruences, Adv.\ Math.\ 230 (2012), 819--838.
+\bibitem{Ra15} C.-S.~Radu, An algorithmic approach to Ramanujan--Kolberg identities, J.\ Symbolic Comput.\ 68 (2015), 225--253.
+\bibitem{Xi15} E.~X.~W.~Xia, Proof of a conjecture of Baruah and Sarmah on generalized Frobenius partitions with 6 colors, J.\ Number Theory (2015). [details to verify]
+\end{thebibliography}
+\end{document}
