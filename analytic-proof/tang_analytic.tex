@@ -1,0 +1,389 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\cp}{c\phi_6}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\coef}[1]{[t^{#1}]}
+
+\title[Tang's conjectures for $6$-colored Frobenius partitions]{A short proof of Tang's conjectures\\ on $6$-colored generalized Frobenius partitions}
+\author{R G Bahumanya}
+\address{RV College of Engineering, Bengaluru 560059, India}
+\email{bahumanyarg@gmail.com}
+\date{December 2026}
+\subjclass[2020]{11P83, 05A17, 11F33}
+\keywords{generalized Frobenius partitions, congruences, modular functions, localization method}
+
+\begin{document}
+
+\begin{abstract}
+Let $\cp(n)$ be the number of $6$-colored generalized Frobenius partitions of $n$, and let $\lambda_{2\alpha}=(3^{2\alpha+1}+1)/4$. We prove that
+\[
+\cp\big(3^{2\alpha+2}n+\lambda_{2\alpha+2}\big)\equiv 21\,\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)\pmod{3^{\alpha+7}}
+\]
+for all $\alpha\ge1$ and $n\ge0$. Together with the known congruences $\cp(9n+7)\equiv0\pmod{3^3}$ and $\cp(27n+16)\equiv0\pmod{3^5}$, this single congruence implies the four infinite families of congruences modulo powers of $3$ conjectured by Tang, and shows that all four moduli are best possible. The proof uses the localization framework of Chen and Yin and rests on one table of thirty residues modulo $81$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+Andrews~\cite{An84} introduced $k$-colored generalized Frobenius partitions. Let $\cp(n)$ count those with $6$ colors. Baruah and Sarmah~\cite{BS13} showed that
+\begin{equation}\label{eq:gf}
+\sum_{n\ge0}\cp(n)q^n=\frac{\varphi(q)^3\varphi(q^2)\varphi(q^6)+24q\,\psi(q)^3\psi(q^2)\psi(q^3)+4q^2\varphi(q)^3\psi(q^4)\psi(q^{12})}{(q;q)_\infty^6},
+\end{equation}
+where $\varphi(q)=\sum_{n\in\Z}q^{n^2}$ and $\psi(q)=\sum_{n\ge0}q^{n(n+1)/2}$. Xia~\cite{Xi15} proved a congruence modulo $27$ conjectured by Baruah and Sarmah, and conjectured that for all $n\ge0$,
+\begin{equation}\label{eq:first}
+\cp(9n+7)\equiv0\pmod{3^3}\qquad\text{and}\qquad\cp(27n+16)\equiv0\pmod{3^5}.
+\end{equation}
+The first congruence was proved by Hirschhorn~\cite{Hi16}, and the second by Gu, Wang and Xia~\cite[Theorem~1.1]{GWX16}. Tang~\cite{Ta25} then conjectured that for all $\alpha\ge1$ and $n\ge0$,
+\begin{align}
+\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)&\equiv 0\pmod{3^{\alpha+2}},\tag{T1}\label{T1}\\
+\cp\big(3^{2\alpha+1}n+\mu_{\alpha}\big)&\equiv 0\pmod{3^{\alpha+4}},\tag{T2}\label{T2}\\
+\cp\big(3^{2\alpha+2}n+\lambda_{2\alpha+2}\big)&\equiv 3\,\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)\pmod{3^{\alpha+4}},\tag{T3}\label{T3}\\
+\cp\big(3^{2\alpha+3}n+\mu_{\alpha+1}\big)&\equiv 3\,\cp\big(3^{2\alpha+1}n+\mu_{\alpha}\big)\pmod{3^{\alpha+6}},\tag{T4}\label{T4}
+\end{align}
+where
+\[
+\lambda_{2\alpha}=\frac{3^{2\alpha+1}+1}{4}\qquad\text{and}\qquad\mu_\alpha=\frac{7\cdot3^{2\alpha}+1}{4}=\lambda_{2\alpha}+3^{2\alpha}.
+\]
+These are (1.23)--(1.26) in~\cite{Ta25}; the congruences \eqref{eq:first} are the cases $\alpha=1$ of \eqref{T1} and \eqref{T2}. Chen and Yin~\cite{CY26} proved a family of congruences that contains \eqref{T1}, using the localization method of Banerjee and Smoot~\cite{BSm}. We show that all four families follow from a single congruence.
+
+\begin{theorem}\label{thm:main}
+For all integers $\alpha\ge1$ and $n\ge0$,
+\[
+\cp\big(3^{2\alpha+2}n+\lambda_{2\alpha+2}\big)\equiv 21\,\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)\pmod{3^{\alpha+7}}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:ratio}
+For all integers $\alpha\ge1$ and $n\ge0$,
+\begin{align}
+\cp\big(3^{2\alpha}n+\lambda_{2\alpha}\big)&\equiv 21^{\alpha-1}\,\cp(9n+7)\pmod{3^{\alpha+6}},\label{eq:main1}\\
+\cp\big(3^{2\alpha+1}n+\mu_{\alpha}\big)&\equiv 21^{\alpha-1}\,\cp(27n+16)\pmod{3^{\alpha+6}}.\label{eq:main2}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Let $f_\alpha(n)$ be $\cp(3^{2\alpha}n+\lambda_{2\alpha})$ or $\cp(3^{2\alpha+1}n+\mu_\alpha)$. In the first case Theorem~\ref{thm:main} says that $f_{\alpha+1}(n)\equiv21f_\alpha(n)\pmod{3^{\alpha+7}}$. Since $3^{2\alpha}(3n+1)+\lambda_{2\alpha}=3^{2\alpha+1}n+\mu_\alpha$, the second sequence is the first one evaluated at $3n+1$, so the same congruence holds for it. Now
+\[
+f_\alpha-21^{\alpha-1}f_1=\sum_{k=1}^{\alpha-1}21^{\alpha-1-k}\big(f_{k+1}-21f_k\big),
+\]
+and since $3\,\|\,21$, the $k$th term is divisible by $3^{(\alpha-1-k)+(k+7)}=3^{\alpha+6}$.
+\end{proof}
+
+\begin{corollary}\label{cor:tang}
+Tang's congruences \eqref{T1}--\eqref{T4} hold for all $\alpha\ge1$ and $n\ge0$, and all four moduli are best possible. More precisely, with $f_\alpha(n)$ as in the proof of Corollary~\ref{cor:ratio},
+\[
+f_{\alpha+1}(n)-3f_\alpha(n)\equiv 18\cdot21^{\alpha-1}f_1(n)\pmod{3^{\alpha+7}}.
+\]
+\end{corollary}
+
+\begin{proof}
+From \eqref{eq:gf}, $\cp(7)=246672=3^3\cdot9136$ and $\cp(16)=593915814=3^5\cdot2444098$, and neither cofactor is divisible by $3$. Let $b=3$ if $f_\alpha(n)=\cp(3^{2\alpha}n+\lambda_{2\alpha})$ and $b=5$ if $f_\alpha(n)=\cp(3^{2\alpha+1}n+\mu_\alpha)$. By \eqref{eq:first}, $3^b$ divides $f_1(n)$ for every $n$, and it exactly divides $f_1(0)$.
+
+By Corollary~\ref{cor:ratio}, $f_\alpha(n)\equiv21^{\alpha-1}f_1(n)\pmod{3^{\alpha+6}}$. The right side has valuation at least $\alpha-1+b$, with equality at $n=0$, and $\alpha-1+b<\alpha+6$. This gives \eqref{T1} ($b=3$) and \eqref{T2} ($b=5$), with best possible moduli.
+
+Next, Corollary~\ref{cor:ratio} for $\alpha+1$, and $3$ times Corollary~\ref{cor:ratio} for $\alpha$, both hold modulo $3^{\alpha+7}$. Subtracting gives the displayed congruence, because $21^\alpha-3\cdot21^{\alpha-1}=18\cdot21^{\alpha-1}$. Its right side has valuation at least $\alpha+1+b$, with equality at $n=0$, and $\alpha+1+b<\alpha+7$. This gives \eqref{T3} ($b=3$) and \eqref{T4} ($b=5$), with best possible moduli.
+\end{proof}
+
+\begin{remark}
+For the progressions $3^{2\alpha}n+\lambda_{2\alpha}$ the modulus $3^{\alpha+7}$ in Theorem~\ref{thm:main} cannot be improved, at least for $\alpha\le5$. For the progressions $3^{2\alpha+1}n+\mu_\alpha$ the ratio congruence is stronger: numerically it holds modulo $3^{\alpha+8}$ for $\alpha=1$ and modulo $3^{\alpha+9}$ for $2\le\alpha\le4$. (We used $\cp(n)\bmod 3^{14}$ for $n<4\cdot10^6$.)
+\end{remark}
+
+\subsection*{The idea}
+Chen and Yin express the generating function of the progression $3^{2\alpha}n+\lambda_{2\alpha}$ through a power series $R_\alpha(t)\in\Z[[t]]$ in a Hauptmodul $t$ of $\Gamma_0(12)$. Two $U_3$-type operators give $R_{\alpha+1}=\cT R_\alpha$ for an explicit linear operator $\cT$ on $\Z[[t]]$. Lattices $E_\alpha$ with $\cT E_\alpha\subset E_{\alpha+1}$ then give \eqref{T1}: each step gains one factor of $3$.
+
+Theorem~\ref{thm:main} says that $D_\alpha=R_{\alpha+1}-21R_\alpha$ is much smaller than $R_\alpha$. The key point is that $D_\alpha$ obeys the same recursion, $D_{\alpha+1}=\cT D_\alpha$. Therefore it is enough to see that $D_\alpha$ is small \emph{once}; the lattices $E_\alpha$ then keep it small forever. This needs one refinement. Under $\cT$ the $n$th normalized coefficient is multiplied by at least $3^{\lfloor n/2\rfloor-1}$ (Lemma~\ref{lem:small}). Hence smallness of the first ten normalized coefficients of $D_2$ forces smallness of all coefficients of $D_3$ (Lemma~\ref{lem:gain}). These ten coefficients, and the seven needed for $D_1$, are read off from one table of residues modulo $81$ (Table~\ref{tab:base}). The table is computed from six modular identities of Chen and Yin (Appendix~\ref{app:rel}) by a three-term recurrence, and no search is involved. The factor $21=3\cdot7$ is the gain $3$ of one step times the factor $7$ by which one step multiplies the normalized coefficients (Remark~\ref{rem:81}).
+
+\section{The Chen--Yin set-up}\label{sec:CY}
+
+\subsection{Modular functions and generating functions}
+Let $f_d=\prod_{n\ge1}(1-q^{dn})$, $\eta_d=q^{d/24}f_d$ and $U_3\big(\sum a_nq^n\big)=\sum a_{3n}q^n$. Following~\cite{CY26}, put
+\[
+t=\frac{\eta_2^2\eta_{12}^4}{\eta_4^4\eta_6^2},\qquad y=\frac{1}{1-3t},\qquad p_0=(1+t)^4,\qquad p_1=(1+t)^2,
+\]
+\[
+A=\frac{\eta_2^5\eta_4^2\eta_9^9}{\eta_1^9\eta_{18}^5\eta_{36}^2},\qquad
+B=\frac{\eta_2^2\eta_9}{\eta_1\eta_{18}^2},
+\]
+and $U_X(f)=U_3(X f)$ for $X\in\{A,B\}$. The function $t$ is a modular function on $\Gamma_0(12)$ with $t=q+O(q^2)\in\Z[[q]]$, and the multipliers $A$ and $B$ have $q$-orders $-3$ and $-1$. Chen and Yin define $y$, $p_0$ and $p_1$ as the eta quotients
+\[
+y=\frac{\eta_3\eta_4^3}{\eta_1^3\eta_{12}},\qquad p_0=\frac{\eta_2^8\eta_3^{12}\eta_{12}^4}{\eta_1^4\eta_4^{12}\eta_6^8},\qquad p_1=\frac{\eta_2^4\eta_3^6\eta_{12}^2}{\eta_1^2\eta_4^6\eta_6^4},
+\]
+and observe that $y=1/(1-3t)$ and $p_0=(1+t)^4$. Since $p_1^2=p_0$ and $p_1\in1+q\Z[[q]]$, also $p_1=(1+t)^2$. Let
+\[
+\Pi_e=\frac{f_1^9f_3}{f_2^5f_4^2f_6^2},\qquad F_\alpha=\sum_{n\ge0}\cp(3^{2\alpha}n+\lambda_{2\alpha})q^n.
+\]
+
+\begin{lemma}[Chen--Yin~\cite{CY26}]\label{lem:gf}
+Let $L_1=U_A\big(t^{-1}+27+3t+9t^2\big)$, and for $\alpha\ge1$ let $L_{2\alpha}=U_B(L_{2\alpha-1})$ and $L_{2\alpha+1}=U_A(L_{2\alpha})$. Then
+\begin{enumerate}
+\item $L_{2\alpha}=\Pi_e\,F_\alpha$ for $\alpha\ge1$;
+\item $L_1=p_0\,y^8P_1(t)$, where
+\[
+P_1(t)=36t^{-1}+71\cdot3^4+2351\cdot3^3t+89\cdot3^5t^2-1975\cdot3^4t^3+407\cdot3^5t^4-19\cdot3^7t^5+11\cdot3^7t^6-3^8t^7.
+\]
+\end{enumerate}
+\end{lemma}
+
+Both parts are proved in~\cite[Sections 2 and 3]{CY26}.
+
+\subsection{The fundamental relations}
+
+\begin{lemma}\label{lem:rel}
+Let $(X,u,v,a,d)$ be $(A,p_1,p_0,8,3)$ or $(B,p_0,p_1,0,1)$. For every $k\ge-1$ there is a Laurent polynomial $X_k(t)=\sum_n x(k,n)t^n\in\Z[t,t^{-1}]$ with
+\begin{equation}\label{eq:rel}
+U_X\big(u\,t^k\big)=v\,y^{a}\,X_k(t).
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item $x(k,n)=0$ unless $n\ge\lceil (k-d)/3\rceil$;
+\item $\nu_3\big(a(k,n)\big)\ge\fl{(2n-k+3)/3}$ and $\nu_3\big(b(k,n)\big)\ge\fl{(2n-k+2)/3}$ for all $k\ge -1$ and all $n$;
+\item $a(1,0)=66$.
+\end{enumerate}
+\end{lemma}
+
+This is the case $m=0$ of the fundamental relations of Chen and Yin~\cite[Lemma 4.6]{CY26}. Since we need only this case, we include the short proof.
+
+\begin{proof}
+For $k=-1,0,1$, \eqref{eq:rel} consists of the six identities (A.1)--(A.6), and (2), (3) can be read off from them. The function $s(\tau)=t(3\tau)$ satisfies the modular equation (A.7):
+\[
+t^3=(9s^3-6s)\,t^2-3s^2\,t+s.
+\]
+Multiply it by $X u\,t^{k}$, apply $U_3$, and use $U_3\big(h\cdot s^j\big)=t^j\,U_3(h)$. This gives
+\begin{equation}\label{eq:rec}
+X_{k+3}=t\,X_k-3t^2\,X_{k+1}+(9t^3-6t)\,X_{k+2}\qquad(k\ge-1).
+\end{equation}
+So \eqref{eq:rel} holds for all $k\ge-1$, with $X_k\in\Z[t,t^{-1}]$. Part (1) follows from $q$-orders: $X u\,t^k$ has order $k-d$, so $U_X(ut^k)$ has order at least $\lceil(k-d)/3\rceil$, while $v y^a$ is a unit of order $0$ and $t=q+O(q^2)$. For (2), write $\gamma=3$ for $A$ and $\gamma=2$ for $B$, and assume the bound for $X_k,X_{k+1},X_{k+2}$. The four terms of \eqref{eq:rec} contribute to $\coef{n}X_{k+3}$ with valuations at least
+\[
+\fl{\tfrac{2n-k-2+\gamma}{3}},\quad 1+\fl{\tfrac{2n-k-5+\gamma}{3}},\quad 2+\fl{\tfrac{2n-k-8+\gamma}{3}},\quad 1+\fl{\tfrac{2n-k-4+\gamma}{3}},
+\]
+that is, at least $\fl{(2n-k-2+\gamma)/3}\ge\fl{(2n-(k+3)+\gamma)/3}$.
+\end{proof}
+
+\subsection{The transfer operator}
+For a Laurent series $R=\sum_{k\ge-1}c_kt^k\in\Z((t))$ define
+\[
+\cA R=y^8\sum_k c_k\,A_k(t),\qquad \cB R=\sum_kc_k\,B_k(t),\qquad \cT=\cB\circ\cA.
+\]
+By Lemma~\ref{lem:rel}(1) these sums converge $t$-adically. The operator $U_3$ is continuous for the $q$-adic topology and $t=q+O(q^2)$, so \eqref{eq:rel} extends by linearity:
+\begin{equation}\label{eq:ops}
+U_A(p_1R)=p_0\,\cA R,\qquad U_B(p_0R)=p_1\,\cB R.
+\end{equation}
+Since $p_1\in 1+t\Z[t]$, we may define $R_\alpha\in\Z[[t]]$ by $L_{2\alpha}=p_1\,R_\alpha(t)$. A series in $\Z[[q]]$ is the same thing as a series in $\Z[[t]]$, and a congruence modulo $3^k$ holds for one if and only if it holds for the other. By Lemma~\ref{lem:gf} and \eqref{eq:ops},
+\begin{equation}\label{eq:Ralpha}
+R_1=\cB\big(y^8P_1\big),\qquad R_{\alpha+1}=\cT R_\alpha,\qquad
+F_\alpha=\frac{p_1}{\Pi_e}\,R_\alpha(t),
+\end{equation}
+and $p_1/\Pi_e\in\Z[[q]]$. So everything is governed by the linear operator $\cT$ on $\Z[[t]]$.
+
+\section{Lattices}\label{sec:lattice}
+
+\subsection{The Chen--Yin lattices}
+Define $g,h$ by $g(0)=2$, $h(-1)=2$, $h(0)=3$, and $g(n)=\fl{(2n+5)/3}$, $h(n)=g(n)+1$ for $n\ge1$:
+\[
+\begin{array}{c|cccccccccc}
+n&-1&0&1&2&3&4&5&6&7&8\\\hline
+g(n)&&2&2&3&3&4&5&5&6&7\\
+h(n)&2&3&3&4&4&5&6&6&7&8
+\end{array}
+\]
+For $\beta\ge0$ let
+\[
+E_\beta=\Big\{\sum_{n\ge0}c_nt^n:\ \nu_3(c_n)\ge\beta+g(n)\Big\},\qquad
+O_\beta=\Big\{\sum_{n\ge-1}c_nt^n:\ \nu_3(c_n)\ge\beta+h(n)\Big\}.
+\]
+Note that $3E_\beta=E_{\beta+1}$ and $E_\beta\subset3^{\beta+2}\Z[[t]]$. Since $g$ and $h$ increase by at most $1$ at each step and $y=\sum_j3^jt^j$, both sets are stable under multiplication by $y$.
+
+\begin{lemma}\label{lem:lattice}
+$\cA E_\beta\subset O_\beta$ and $\cB O_\beta\subset E_{\beta+1}$. Hence $\cT E_\beta\subset E_{\beta+1}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:rel}(1), $\cA R$ involves only powers $t^n$ with $n\ge-1$ when $R\in\Z[[t]]$, and $\cB R\in\Z[[t]]$ when $R$ involves only $n\ge-1$. Let $R=\sum c_kt^k\in E_\beta$. Because of the factor $y^8$ it suffices to show $\nu_3\big(c_k\,a(k,n)\big)\ge\beta+h(n)$ for all $k\ge0$ and $n\ge-1$. By Lemma~\ref{lem:rel}(2) it is enough that
+\[
+D(k,n):=g(k)+\fl{\tfrac{2n-k+3}{3}}\ \ge\ h(n).
+\]
+For $k\ge1$ we have $g(k+3)=g(k)+2$, so $D(k+3,n)=D(k,n)+1$. It therefore suffices to look at $k\le3$, where $D(0,n),\dots,D(3,n)$ equal
+\[
+\fl{\tfrac{2n+9}{3}},\quad\fl{\tfrac{2n+8}{3}},\quad\fl{\tfrac{2n+10}{3}},\quad\fl{\tfrac{2n+9}{3}}.
+\]
+For $n\ge1$ all four are at least $h(n)=\fl{(2n+8)/3}$, and for $n=-1$ all four are at least $2=h(-1)$. For $n=0$ the inequality fails only at $k=1$ (and $D(4,0)=3$). There Lemma~\ref{lem:rel}(3) gives $\nu_3(c_1a(1,0))\ge(\beta+2)+1=\beta+h(0)$.
+
+For $\cB$ the same argument applies to $D'(k,n)=h(k)+\fl{(2n-k+2)/3}$, which must be at least $g(n)+1$ for $k\ge-1$ and $n\ge0$. For $-1\le k\le3$, $D'(k,n)$ equals $\fl{(2n+9)/3}$, $\fl{(2n+11)/3}$, $\fl{(2n+10)/3}$, $\fl{(2n+12)/3}$ and $\fl{(2n+11)/3}$, all at least $\fl{(2n+9)/3}\ge g(n)+1$. As before, $D'(k+3,n)=D'(k,n)+1$ for $k\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:T1}
+$R_\alpha\in E_\alpha$ for all $\alpha\ge1$.
+\end{corollary}
+
+\begin{proof}
+The coefficients of $P_1$ in Lemma~\ref{lem:gf}(2) have valuations $2,4,3,5,4,5,7,7,8$. These are at least $h(-1),\dots,h(7)=2,3,3,4,4,5,6,6,7$, so $y^8P_1\in O_0$ and $R_1=\cB(y^8P_1)\in E_1$. Now induct with Lemma~\ref{lem:lattice}.
+\end{proof}
+
+Since $E_\alpha\subset3^{\alpha+2}\Z[[t]]$, this already gives \eqref{T1}; it is the case $m=0$ of the Chen--Yin argument.
+
+\subsection{Normalized coordinates and smallness}
+For $R=\sum c_nt^n$ in $E_\beta$, the \emph{normalized coefficients} are the integers $e_n(R)=3^{-\beta-g(n)}c_n$. The level $\beta$ will always be clear from the context. Define
+\[
+T_{jn}=3^{-1-g(j)}\,\coef{j}\,\cT\big(3^{g(n)}t^n\big)\qquad(j,n\ge0).
+\]
+They are integers by Lemma~\ref{lem:lattice} with $\beta=0$. By linearity,
+\begin{equation}\label{eq:matrix}
+e_j(\cT R)=\sum_{n\ge0}T_{jn}\,e_n(R)\qquad(R\in E_\beta),
+\end{equation}
+and each row of $T=(T_{jn})$ is finite, by Lemma~\ref{lem:rel}(1).
+
+\begin{lemma}[Smallness]\label{lem:small}
+$\nu_3(T_{jn})\ge\fl{n/2}-1$ for all $j,n\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $n\le3$ there is nothing to prove, so let $n\ge4$. Write $y^8A_n(t)=\sum_i\alpha_i t^i$. Then $\coef{j}\cT(t^n)=\sum_i\alpha_i\,b(i,j)$. By Lemma~\ref{lem:rel}(1), $\alpha_i=0$ for $i<(n-3)/3$ and $b(i,j)=0$ for $i>3j+1$. By Lemma~\ref{lem:rel}(2), $\nu_3(b(i,j))\ge\fl{(2j-i+2)/3}^{+}$, where $x^+=\max(x,0)$. Also $\nu_3(\alpha_i)\ge\fl{(2i-n+3)/3}^+$, because the coefficient $\binom{l+7}{7}3^l$ of $t^l$ in $y^8$ only adds to the valuation: $l+\fl{(x-2l)/3}\ge\fl{x/3}$. Hence $\nu_3(T_{jn})\ge G(j,n)$, where
+\[
+G(j,n)=g(n)-g(j)-1+\min_{\frac{n-3}{3}\le i\le 3j+1}\Big(\fl{\tfrac{2i-n+3}{3}}^{+}+\fl{\tfrac{2j-i+2}{3}}^{+}\Big),
+\]
+and $G(j,n)=\infty$ if the range of $i$ is empty. Now use $g(n)\ge(2n+3)/3$, $g(j)\le(2j+6)/3$ and $\fl{x}\ge x-\frac23$ for $x\in\frac13\Z$. Bounding the minimand from below by $(2i-n+1)/3+(2j-i)/3$, and also by $(2j-i)/3$ alone, gives
+\[
+G(j,n)\ge\max\Big(\frac{n+i-5}{3},\ \frac{2n-6-i}{3}\Big)\ge\frac{3n-11}{6},
+\]
+the last step by averaging the two bounds. Since $G$ is an integer, $G(j,n)\ge\lceil(3n-11)/6\rceil=\fl{n/2}-1$.
+\end{proof}
+
+\begin{lemma}[Gain of four digits]\label{lem:gain}
+Let $(a_0,\dots,a_9)=(4,4,4,4,3,3,2,2,1,1)$. If $R\in E_\beta$ and $3^{a_n}\mid e_n(R)$ for $0\le n\le 9$, then $\cT R\in 81E_{\beta+1}=E_{\beta+5}$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:matrix}, the term $T_{jn}e_n(R)$ has valuation at least $\max(0,\fl{n/2}-1)+a_n=4$ for $n\le9$, and at least $\fl{n/2}-1\ge4$ for $n\ge10$, by Lemma~\ref{lem:small}. So $81\mid e_j(\cT R)$ for every $j$.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}\label{sec:proof}
+
+Let $D_\alpha=R_{\alpha+1}-21R_\alpha$. Since $21R_\alpha\in3E_\alpha=E_{\alpha+1}$, we have $D_\alpha\in E_{\alpha+1}$, with
+\[
+e_n(D_\alpha)=e_n(R_{\alpha+1})-7\,e_n(R_\alpha)
+\]
+(normalized at levels $\alpha+1$, $\alpha+1$ and $\alpha$). By linearity, $D_{\alpha+1}=\cT D_\alpha$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l | r r r r r r r r r r}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$e_n(R_1)\bmod 81$ & 64 & 61 & 80 & 72 & 66 & 20 & 15 & 0 & 45 & 63\\
+$e_n(R_2)\bmod 81$ & 43 & 22 & 20 & 45 & 3 & 14 & 51 & 54 & 63 & 0\\
+$e_n(R_3)\bmod 81$ & 58 & 73 & 59 & 72 & 21 & 17 & 33 & 54 & 36 & 0\\
+\midrule
+$3^{6-g(n)}$ (for $D_1$) & 81 & 81 & 27 & 27 & 9 & 3 & 3 & & & \\
+$3^{a_n}$ (for $D_2$) & 81 & 81 & 81 & 81 & 27 & 27 & 9 & 9 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{The first ten normalized coefficients of $R_1,R_2,R_3$. In each column, $e_n(R_2)\equiv7e_n(R_1)$ modulo $3^{6-g(n)}$ and $e_n(R_3)\equiv7e_n(R_2)$ modulo $3^{a_n}$. For instance, $7\cdot64=448\equiv43$ and $7\cdot43=301\equiv58\pmod{81}$.}
+\label{tab:base}
+\end{table}
+
+\begin{lemma}\label{lem:table}
+The entries of Table~\ref{tab:base} are correct.
+\end{lemma}
+
+\begin{proof}
+$R_1=\cB(y^8P_1)$ is computed from $P_1$, (A.4)--(A.6) and \eqref{eq:rec}; its first coefficients are
+\begin{gather*}
+246672=3^3\cdot 9136,\qquad 591202422=3^3\cdot 21896386,\\
+205832183994=3^4\cdot 2541138074,\qquad 27322028559846=3^6\cdot 37478777174,\ \dots
+\end{gather*}
+By Lemma~\ref{lem:small}, $T_{jn}\equiv0\pmod{81}$ for $n\ge10$. Hence the vector $(e_n(R_{\alpha+1})\bmod 81)_{n\le9}$ is obtained from $(e_n(R_\alpha)\bmod81)_{n\le9}$ by the $10\times10$ matrix $(T_{jn}\bmod 81)_{j,n\le9}$, which is computed from (A.1)--(A.6) and \eqref{eq:rec}. As an independent check, $R_\alpha=\Pi_eF_\alpha/p_1$ can be computed from the values $\cp(3^{2\alpha}n+\lambda_{2\alpha})$, $n\le9$, given by \eqref{eq:gf}; this gives the same rows.
+\end{proof}
+
+\begin{proposition}\label{prop:D}
+$D_\alpha\equiv0\pmod{3^{\alpha+7}}$ for every $\alpha\ge1$.
+\end{proposition}
+
+\begin{proof}
+Recall $\coef{n}D_\alpha=3^{\alpha+1+g(n)}e_n(D_\alpha)$, and $g(n)\ge6$ for $n\ge7$.
+
+For $\alpha=1$: by Table~\ref{tab:base}, $3^{6-g(n)}\mid e_n(D_1)$ for $n\le6$. Hence $3^8$ divides every coefficient of $D_1$.
+
+For $\alpha=2$: by Table~\ref{tab:base}, $3^{a_n}\mid e_n(D_2)$ for $n\le9$. Since $a_n\ge6-g(n)$ for $n\le6$, $3^9$ divides every coefficient of $D_2$.
+
+For $\alpha\ge3$: Lemma~\ref{lem:gain} applies to $D_2\in E_3$ and gives $D_3=\cT D_2\in E_8$. By Lemma~\ref{lem:lattice}, $D_\alpha=\cT^{\alpha-3}D_3\in E_{\alpha+5}\subset3^{\alpha+7}\Z[[t]]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:Ralpha}, $F_{\alpha+1}-21F_\alpha=(p_1/\Pi_e)\,D_\alpha(t)$, and $D_\alpha\equiv0\pmod{3^{\alpha+7}}$ by Proposition~\ref{prop:D}. Comparing coefficients of $q^n$ gives Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}\label{rem:81}
+Two comments on the proof.
+\begin{enumerate}
+\item[(a)] Lemma~\ref{lem:gain} does not apply to $D_1$: by Table~\ref{tab:base}, $e_2(D_1)$ and $e_3(D_1)$ are divisible by $27$ but not by $81$. This is why the argument goes one step further, to $D_2$.
+\item[(b)] For $\alpha\ge3$ we have $D_\alpha\in E_{\alpha+5}$, that is, $e_n(R_{\alpha+1})\equiv7\,e_n(R_\alpha)\pmod{81}$ for every $n$: from then on, one step of the recursion multiplies all normalized coefficients by $7$ modulo $81$.
+\end{enumerate}
+\end{remark}
+
+\appendix
+\section{The identities}\label{app:rel}
+For $k=-1,0,1$ we have
+\[
+U_A(p_1t^k)=p_0y^8A_k(t)\qquad\text{and}\qquad U_B(p_0t^k)=p_1B_k(t),
+\]
+where
+{\small\allowdisplaybreaks
+\begin{align*}
+A_{-1}&=11t^{-1}+38\cdot3^3+1085\cdot3^2t+212\cdot3^3t^2-961\cdot3^3t^3+98\cdot3^4t^4+3^7t^5,\tag{A.1}\\
+A_0&=t^{-1}+95\cdot3+16\cdot3^5t+5\cdot3^3t^2-308\cdot3^3t^3+91\cdot3^4t^4-20\cdot3^5t^5+11\cdot3^5t^6-3^6t^7,\tag{A.2}\\
+A_1&=22\cdot3+176\cdot3^2t-11\cdot3^4t^2-19\cdot3^4t^3+8\cdot3^4t^4+79\cdot3^4t^5-88\cdot3^5t^6\\
+&\qquad+17\cdot3^7t^7-2\cdot3^9t^8+11\cdot3^7t^9-3^8t^{10},\tag{A.3}\\[3pt]
+B_{-1}&=4\cdot3-14\cdot3t+11\cdot3^2t^2-3^4t^3-2\cdot3^4t^4+5\cdot3^4t^5-3^5t^6,\tag{A.4}\\
+B_0&=5-11\cdot3t+2\cdot3^4t^2-14\cdot3^3t^3-3^3t^4+8\cdot3^5t^5-13\cdot3^5t^6+5\cdot3^6t^8-3^7t^9,\tag{A.5}\\
+B_1&=1-3^2t+14\cdot3^2t^2-28\cdot3^3t^3+61\cdot3^3t^4+23\cdot3^4t^5-20\cdot3^6t^6+8\cdot3^7t^7\\
+&\qquad+25\cdot3^6t^8-23\cdot3^7t^9+2\cdot3^8t^{10}+5\cdot3^8t^{11}-3^9t^{12},\tag{A.6}
+\end{align*}}
+The modular equation for $t$ and $s(\tau)=t(3\tau)$ is
+\[
+t^3-(9s^3-6s)\,t^2+3s^2\,t-s=0.\tag{A.7}
+\]
+
+\subsection*{How the identities are proved}
+Relations (A.1)--(A.6) are the base cases $m=0$, $k\in\{-1,0,1\}$ of the fundamental relations of Chen and Yin~\cite[Lemma 4.6]{CY26}, and (A.7) is their modular equation for $t$~\cite[Lemma 3.2]{CY26}, with $\tau$ replaced by $3\tau$. For the reader's convenience we recall the standard method of proof~\cite{Ra15,PR12}. The multipliers $A$ and $B$ satisfy Newman's conditions~\cite{Ne59} on $\Gamma_0(36)$, so $U_A$ and $U_B$ map modular functions on $\Gamma_0(36)$ to modular functions on $\Gamma_0(12)$. Hence, in each of (A.1)--(A.6), the difference $D$ of the two sides, divided by the eta quotient $p_0y^8$ or $p_1$, is a modular function on $\Gamma_0(12)$ that is holomorphic on the upper half-plane. Ligozat's formula~\cite{Li75} and the standard lower bound for the order of $U_3f$ at a cusp give a lower bound $\ell_s$ for the order of $D$ at each cusp $s\ne\infty$. By the valence formula, $D=0$ as soon as $\operatorname{ord}_\infty D>-\sum_{s\ne\infty}\ell_s$. In every case this bound is at most $12$, and the $q$-expansions agree far beyond it. Identity (A.7) is proved in the same way on $\Gamma_0(36)$.
+
+\subsection*{Recomputing the table}
+The short script \texttt{verify\_tables.py}, which accompanies this note, recomputes everything explicit in the proof: the $q$-expansion checks of (A.1)--(A.7), of Lemma~\ref{lem:gf}(2) and of $p_0=(1+t)^4$, the valuation claims in Lemmas~\ref{lem:rel} and~\ref{lem:small} and Corollary~\ref{cor:T1}, the coefficients of $R_1$, and Table~\ref{tab:base}. Its only inputs are (A.1)--(A.6) and $P_1$; it uses integer arithmetic only and runs in a few seconds. No search or enumeration is involved. As independent checks, it recomputes Table~\ref{tab:base} from the generating function \eqref{eq:gf}, and it tests Theorem~\ref{thm:main}, Corollaries~\ref{cor:ratio} and~\ref{cor:tang} and the congruences \eqref{eq:first} against \eqref{eq:gf}.
+
+\begin{thebibliography}{99}
+\bibitem{An84} G.~E.~Andrews, \emph{Generalized Frobenius partitions}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{49} (1984), no.~301.
+\bibitem{BSm} K.~Banerjee, N.~A.~Smoot, \emph{The localization method applied to $k$-elongated plane partitions and divisibility by $5$}, preprint.
+\bibitem{BS13} N.~D.~Baruah, B.~K.~Sarmah, \emph{Generalized Frobenius partitions with $6$ colors}, Ramanujan J.\ \textbf{38} (2015), 361--382.
+\bibitem{CY26} D.~Chen, S.~Yin, \emph{Congruences modulo powers of $3$ for $6$-colored generalized Frobenius partitions}, J.\ Number Theory (2026); arXiv:2504.04983.
+\bibitem{GWX16} C.~Gu, L.~Wang, E.~X.~W.~Xia, \emph{Congruences modulo powers of $3$ for generalized Frobenius partitions with six colors}, Acta Arith.\ \textbf{175} (2016), 291--300.
+\bibitem{Hi16} M.~D.~Hirschhorn, \emph{Some congruences for $6$-colored generalized Frobenius partitions}, Ramanujan J.\ \textbf{40} (2016), 463--471.
+\bibitem{Li75} G.~Ligozat, \emph{Courbes modulaires de genre $1$}, Bull.\ Soc.\ Math.\ France M\'em.\ \textbf{43} (1975).
+\bibitem{Ne59} M.~Newman, \emph{Construction and application of a class of modular functions II}, Proc.\ London Math.\ Soc.\ (3) \textbf{9} (1959), 373--387.
+\bibitem{PR12} P.~Paule, C.-S.~Radu, \emph{The Andrews--Sellers family of partition congruences}, Adv.\ Math.\ \textbf{230} (2012), 819--838.
+\bibitem{Ra15} C.-S.~Radu, \emph{An algorithmic approach to Ramanujan--Kolberg identities}, J.\ Symbolic Comput.\ \textbf{68} (2015), 225--253.
+\bibitem{Ta25} D.~Tang, \emph{Congruence properties modulo powers of $3$ for $6$-colored generalized Frobenius partitions}, Contrib.\ Discrete Math.\ \textbf{20} (2025), 60--73.
+\bibitem{Xi15} E.~X.~W.~Xia, \emph{Proof of a conjecture of Baruah and Sarmah on generalized Frobenius partitions with $6$ colors}, J.\ Number Theory \textbf{147} (2015), 852--860.
+\end{thebibliography}
+
+\end{document}

@@ -7,3 +7,8 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/pg-*.png
+analytic-proof/*.aux
+analytic-proof/*.log
+analytic-proof/*.out
+analytic-proof/*.fls
+analytic-proof/*.fdb_latexmk

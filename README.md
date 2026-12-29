@@ -14,6 +14,16 @@ cφ₆(3^(2α+3) n + (7·3^(2α+2)+1)/4) ≡ 3·cφ₆(3^(2α+1) n + (7·3^(2α)
 
 Paper: [`paper/tang_conjectures.pdf`](paper/tang_conjectures.pdf)
 
+## Short standalone proof
+
+The folder [`analytic-proof/`](analytic-proof/) contains a short (7-page) proof of all four of Tang's conjectures (1.23)–(1.26), with all four moduli best possible. It needs no orbit computation. Everything follows from the single congruence
+
+```
+cφ₆(3^(2α+2) n + (3^(2α+3)+1)/4)  ≡  21 · cφ₆(3^(2α) n + (3^(2α+1)+1)/4)      (mod 3^(α+7))
+```
+
+together with two known congruences for α = 1. The explicit inputs are checked by a pure-Python script (`analytic-proof/verify_tables.py`, a few seconds).
+
 ## Verify it yourself (about 3 minutes, any laptop)
 
 ```bash
